@@ -132,15 +132,3 @@ Left alone:
 | `Tests/main.swift` | Logic tests |
 | `Tests/UISmoke/main.swift` | Builds both windows and inspects the view hierarchy |
 
-## Icon
-
-<img src="Resources/AppIcon-preview.png" alt="Moto Import icon" width="192">
-
-`./make-icon.sh` regenerates `Resources/AppIcon.icns` from `../image.jpg`, then
-`./build.sh` copies it into the bundle. It calls the shared `iconforge` tool
-(`~/Developer/iconforge`, installed as `~/bin/iconforge`) with this icon's recipe:
-remap the near-black flat art onto a slate plate with a bright silver helmet, keep
-the camera lens blue, and shape it with the system-measured corner geometry.
-
-To restyle the icon, edit the colour flags in `make-icon.sh` and re-run it —
-`Resources/AppIcon-preview.png` is written alongside for checking the result.
