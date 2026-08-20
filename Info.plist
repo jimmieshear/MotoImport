@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Moto Import</string>
+	<key>CFBundleDisplayName</key>
+	<string>Moto Import</string>
+	<key>CFBundleExecutable</key>
+	<string>MotoImport</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.jimmy.MotoImport</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<!-- Optional. Drop an AppIcon.icns into MotoImport/Resources/ and rebuild to
+	     use it; without the file macOS just shows the generic app icon. -->
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+
+	<!-- Makes the app a droplet: folders and files can be dragged onto its icon.
+	     LSHandlerRank None keeps it from volunteering as a default handler. -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Folder</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>None</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.folder</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Any File</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>None</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- Reasons shown in the macOS permission prompts for the camera card
+	     (removable) and the Motorcycle share (network). -->
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Moto Import reads footage from your Insta360 memory card.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Moto Import moves footage to the Motorcycle network share.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Moto Import needs access to folders you drop on it.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Moto Import needs access to folders you drop on it.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Moto Import needs access to folders you drop on it.</string>
+</dict>
+</plist>
