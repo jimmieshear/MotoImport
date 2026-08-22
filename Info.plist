@@ -30,7 +30,9 @@
 	<string>AppIcon</string>
 
 	<!-- Makes the app a droplet: folders and files can be dragged onto its icon.
-	     LSHandlerRank None keeps it from volunteering as a default handler. -->
+	     LSHandlerRank must be Alternate, not None: None tells Launch Services the
+	     app *cannot* open the type at all, and the Finder then refuses the drag.
+	     Alternate means "can open it, but don't make me the default handler". -->
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -39,7 +41,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
-			<string>None</string>
+			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.folder</string>
@@ -47,15 +49,82 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Any File</string>
+			<string>Media File</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
-			<string>None</string>
+			<string>Alternate</string>
+			<!-- Concrete UTIs only. A claim on an abstract type (public.item,
+			     public.data) matches nothing, and the legacy CFBundleTypeExtension
+			     wildcard is ignored outright, so "accept any file" cannot be
+			     expressed declaratively -- the types the app actually handles have
+			     to be listed. The com.insta360.* entries are declared below. -->
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>public.item</string>
+				<string>public.movie</string>
+				<string>public.image</string>
+				<string>com.insta360.insv</string>
+				<string>com.insta360.insp</string>
+				<string>com.insta360.lrv</string>
 			</array>
+		</dict>
+	</array>
+
+	<!-- .insv/.insp/.lrv have no system UTI, so nothing matches them until the app
+	     declares one. Imported (not Exported) because Insta360 owns these formats;
+	     this app only consumes them. -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.insta360.insv</string>
+			<key>UTTypeDescription</key>
+			<string>Insta360 Video</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>insv</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.insta360.insp</string>
+			<key>UTTypeDescription</key>
+			<string>Insta360 Photo</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.image</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>insp</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.insta360.lrv</string>
+			<key>UTTypeDescription</key>
+			<string>Insta360 Proxy Video</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>lrv</string>
+				</array>
+			</dict>
 		</dict>
 	</array>
 
